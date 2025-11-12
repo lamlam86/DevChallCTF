@@ -1,0 +1,26 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /backup/
+Disallow: /old/
+Disallow: /tmp/
+Disallow: /RITUAL_INSTRUCTIONS.txt
+Disallow: /config.php.bak
+Disallow: /garbarca.113
+Disallow: /secret_note.txt
+Disallow: /garbarca6677
+Disallow: /secret_note
+Disallow: /hidden/
+Disallow: /private/
+Disallow: /decrypt.txt
+Disallow: /dev-console
+Disallow: /vault_keys.pem
+Disallow: /index.html
+Disallow: /barca's mail
+Disallow: /flag.txt
+
+Allow: /assets/
+Allow: /black_mailer.msg
+Crawl-delay: 10
+Sitemap: /sitemap.xml
+
+PIS{Garbarca_said:_It's_not_that_easy}

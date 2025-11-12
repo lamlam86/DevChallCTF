@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIS-Tuần Tự-BGIGOO</title>
+    <!-- Thêm font Creepster từ Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #1a1a1a; /* Màu nền đen tuyền */
+            color: #e0e0e0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="50%" y="50%" font-size="60" fill="rgba(40, 40, 40, 0.3)" dominant-baseline="middle" text-anchor="middle">👻</text><text x="10%" y="10%" font-size="40" fill="rgba(40, 40, 40, 0.3)" dominant-baseline="middle" text-anchor="middle">🎃</text><text x="80%" y="70%" font-size="50" fill="rgba(40, 40, 40, 0.3)" dominant-baseline="middle" text-anchor="middle">🕷️</text></svg>');
+        }
+        .halloween-title {
+            font-family: 'Creepster', cursive;
+            color: #ff6600; /* Màu cam Halloween */
+            text-shadow: 2px 2px 4px #000;
+        }
+        .login-card {
+            background-color: #2a2a2a;
+            border: 2px solid #ff6600;
+            box-shadow: 0 0 20px rgba(255, 102, 0, 0.5);
+        }
+        .form-input {
+            background-color: #333;
+            border: 1px solid #555;
+            color: #e0e0e0;
+        }
+        .form-input:focus {
+            border-color: #ff6600;
+            box-shadow: 0 0 10px rgba(255, 102, 0, 0.7);
+            outline: none;
+        }
+        .btn-halloween {
+            background-color: #ff6600;
+            color: #1a1a1a;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid #ff6600;
+        }
+        .btn-halloween:hover {
+            background-color: #1a1a1a;
+            color: #ff6600;
+        }
+        #result-box {
+            background-color: #333;
+            border: 1px dashed #ff6600;
+            color: #fff;
+        }
+        .flag-success {
+            color: #00ff00; /* Màu xanh lá cây sáng */
+            font-weight: bold;
+            text-shadow: 0 0 10px #00ff00;
+        }
+        .error-message {
+            color: #ff3333; /* Màu đỏ */
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <div class="login-card w-full max-w-md p-8 rounded-lg shadow-lg">
+        
+        <h1 class="halloween-title text-6xl text-center mb-6">Login!</h1>
+        
+        <!-- *** Form Đăng Nhập *** -->
+        <form id="login-form" class="space-y-6">
+            <div>
+                <label for="username" class="block text-sm font-medium text-orange-400 mb-2">Username 👻</label>
+                <input type="text" id="username" name="username"
+                       class="form-input w-full px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+                       placeholder="Enter your username...">
+            </div>
+            
+            <div>
+                <label for="password" class="block text-sm font-medium text-orange-400 mb-2">Password 🕷️</label>
+                <input type="text" id="password" name="password"
+                       class="form-input w-full px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
+                       placeholder="Enter your password...">
+            </div>
+            
+            <button type="submit"
+                    class="btn-halloween w-full py-3 rounded-lg text-lg">
+                Đăng Nhập
+            </button>
+        </form>
+        
+        <div id="result-container" class="mt-6 text-center" style="display: none;">
+            <div id="result-box" class="p-4 rounded-lg min-h-[100px] flex items-center justify-center">
+                <span id="result-message"></span>
+            </div>
+            <button id="retry-button"
+                    class="btn-halloween w-1/2 py-2 rounded-lg text-md mt-4"
+                    style="display: none;">
+                Đăng Nhập Lại
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('login-form');
+        const resultContainer = document.getElementById('result-container');
+        const resultBox = document.getElementById('result-box');
+        const resultMessage = document.getElementById('result-message');
+        const retryButton = document.getElementById('retry-button');
+
+        loginForm.addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            loginForm.style.display = 'none';
+            resultContainer.style.display = 'block';
+            resultMessage.textContent = 'Đang kiểm tra... 🎃';
+            resultMessage.className = '';
+            retryButton.style.display = 'none';
+
+            try {
+                // Tạo URL với query parameters
+                const url = new URL('login_handler.php', window.location.href);
+                url.searchParams.append('username', username);
+                url.searchParams.append('password', password);
+
+                // Gửi request đến file PHP
+                const response = await fetch(url);
+                const textResult = await response.text();
+
+                // Kiểm tra kết quả
+                if (textResult.includes("XinChao")) {
+                    resultMessage.innerHTML = textResult;
+                    resultMessage.className = 'flag-success';
+                    retryButton.style.display = 'block';
+                } else {
+                    resultMessage.textContent = 'GarBarCa said: Bạn không phải là Admin! 👻';
+                    resultMessage.className = 'error-message';
+                    retryButton.style.display = 'block';
+                }
+
+            } catch (error) {
+                console.error('Lỗi khi gửi request:', error);
+                resultMessage.textContent = 'Đã xảy ra lỗi! Vui lòng thử lại. 🕷️';
+                resultMessage.className = 'error-message';
+                retryButton.style.display = 'block';
+            }
+        });
+
+        retryButton.addEventListener('click', () => {
+            resultContainer.style.display = 'none';
+            retryButton.style.display = 'none';
+            loginForm.style.display = 'block';
+            
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('username').focus();
+        });
+    </script>
+
+</body>
+</html>
+

@@ -1,0 +1,17 @@
+# docker-compose.yml (thay thế toàn bộ file hiện tại)
+version: "3.8"
+
+services:
+  ret2win:
+    build: .
+    image: ret2win-socat:latest
+    container_name: ret2win-socat
+    ports:
+      - "1337:1337"
+    volumes:
+      - ./ret2win:/chall/ret2win:ro
+      - ./flag.txt:/chall/flag.txt:ro
+    user: "1000:1000"        # chạy dưới uid 1000 (ctf user trong Dockerfile)
+    cap_drop:
+      - ALL
+    restart: "no"

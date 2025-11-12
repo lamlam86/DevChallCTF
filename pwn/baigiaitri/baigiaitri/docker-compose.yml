@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  chall:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ctf-chall:latest
+    restart: unless-stopped
+    ports:
+      - "7008:7008"
+
+    volumes:
+      - ./flag.txt:/challenge/flag.txt:ro
+
+    tty: true
+    stdin_open: true

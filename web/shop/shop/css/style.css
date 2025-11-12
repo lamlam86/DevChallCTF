@@ -1,0 +1,168 @@
+:root{
+  --bg:#0b0f1a;--accent:#ff8c00;--muted:#bdbdbd;--card:#0f1724;--glass:rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+  background:radial-gradient(ellipse at 10% 10%,rgba(255,140,0,0.03),transparent),var(--bg);
+  color:#e6eef8;
+}
+.container{max-width:1240px;margin:28px auto;padding:24px;position:relative;overflow:hidden;}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{margin:0;font-size:36px}
+.subtitle{color:var(--muted);font-size:16px}
+.card{
+  background:var(--card);padding:22px;border-radius:16px;margin:18px 0;
+  box-shadow:0 10px 30px rgba(0,0,0,0.55);border:1px solid rgba(255,255,255,0.05);
+}
+.input{
+  background:var(--glass);border:1px solid rgba(255,255,255,0.06);padding:12px 14px;border-radius:12px;color:#dfe7f3;
+  height:52px;font-size:18px;
+}
+.btn{
+  background:var(--accent);border:none;padding:0 20px;border-radius:14px;height:52px;
+  color:#10131a;font-weight:800;cursor:pointer;transition:all .18s ease;font-size:18px;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(255,140,0,0.18);}
+
+/* marketplace */
+.items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.item{padding:16px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);display:flex;flex-direction:column;justify-content:space-between;transition:all .18s;}
+.item:hover{transform:translateY(-6px);box-shadow:0 18px 50px rgba(255,140,0,0.06);border:1px solid rgba(255,140,0,0.08);}
+.item .title{font-weight:800;margin-bottom:8px;font-size:18px}
+.item .price{color:var(--accent);font-weight:900;font-size:20px}
+.coins{font-weight:900;color:var(--accent);text-shadow:0 0 6px rgba(255,140,0,0.18);font-size:20px;}
+.notice{padding:12px;border-radius:10px;margin:10px 0;}
+.notice.success{background:rgba(0,200,120,0.08);color:#9ff3c6;}
+.notice.error{background:rgba(255,80,80,0.06);color:#ffbdbd;}
+footer{text-align:center;color:var(--muted);margin-top:18px;font-size:14px}
+
+/* === BET PAGE BIG UI === */
+.bet-hero h3{font-size:26px;margin:0 0 16px}
+.bet-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+
+.team-pick{display:flex;gap:16px;flex-wrap:wrap}
+.team-option{
+  display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.03);cursor:pointer;
+  transition:.15s ease;
+}
+.team-option:hover{border-color:rgba(255,255,255,.18)}
+.team-option input[type=radio]{transform:scale(1.3);margin-right:4px;accent-color:var(--accent)}
+.team-option img{width:72px;height:auto;display:block}
+.team-option span{font-weight:800;font-size:18px}
+.team-option:has(input:checked){
+  border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,140,0,.12) inset;
+}
+
+.amount-input{width:220px}
+.btn-lg{height:54px;font-size:18px;padding:0 24px;border-radius:16px}
+
+/* fight animation */
+.fight-wrap{display:flex;gap:28px;align-items:center;justify-content:center;padding:18px}
+.logo-box{width:180px;height:180px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);display:flex;align-items:center;justify-content:center;flex-direction:column}
+.logo-box img{width:130px;height:auto}
+.vs{font-size:34px;color:var(--muted);font-weight:900}
+.fight-anim .left{animation:leftPunch .6s ease-in-out}
+.fight-anim .right{animation:rightPunch .6s ease-in-out}
+@keyframes leftPunch{0%{transform:translateX(0)}50%{transform:translateX(24px) rotate(6deg)}100%{transform:translateX(0)}}
+@keyframes rightPunch{0%{transform:translateX(0)}50%{transform:translateX(-24px) rotate(-6deg)}100%{transform:translateX(0)}}
+
+@media (max-width:980px){ .container{padding:18px} .logo-box{width:150px;height:150px} .logo-box img{width:108px} }
+
+/* ===== BIG LOSE BANNER ===== */
+.lose-overlay{
+  position: fixed; inset: 0;
+  display:flex; align-items:center; justify-content:center;
+  pointer-events:none; z-index: 50;
+  animation: loseFadeIn .2s ease-out both;
+}
+.lose-text{
+  font-weight: 900;
+  font-size: clamp(72px, 14vw, 180px);
+  letter-spacing: .08em;
+  line-height: .9;
+  color: transparent;
+  -webkit-text-stroke: 8px #ff4b4b;
+  text-shadow:
+    0 10px 40px rgba(255,75,75,.45),
+    0 0 60px rgba(255,120,80,.25);
+  background: radial-gradient(ellipse at 50% 50%, rgba(255,140,0,.95), #ff5c2c);
+  -webkit-background-clip: text; background-clip: text;
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 10px 30px rgba(0,0,0,.6));
+  animation:
+    loseSlam .8s cubic-bezier(.2,1.1,.2,1) both,
+    losePulse 1.6s ease-in-out .8s infinite;
+}
+.lose-overlay.hide{ opacity:0; transition: opacity .35s ease; }
+
+@keyframes loseFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes loseSlam{
+  0%{ transform: scale(.2) rotate(-8deg); }
+  70%{ transform: scale(1.12) rotate(2deg); }
+  100%{ transform: scale(1) rotate(0); }
+}
+@keyframes losePulse{
+  0%,100%{ transform: scale(1); -webkit-text-stroke: 8px #ff4b4b; }
+  50%{ transform: scale(1.04); -webkit-text-stroke: 6px #ff8333; }
+}
+
+/* ===== Fight FX Extended ===== */
+.arena{position:relative; overflow:hidden;}
+.shake{animation:shake .5s ease both}
+@keyframes shake{
+  0%,100%{transform:translate(0)}
+  20%{transform:translate(-6px,2px)}
+  40%{transform:translate(5px,-3px)}
+  60%{transform:translate(-4px,3px)}
+  80%{transform:translate(3px,-2px)}
+}
+.punchL{animation:leftCombo .45s ease both}
+.punchR{animation:rightCombo .45s ease both}
+@keyframes leftCombo{
+  0%{transform:translateX(0)}
+  60%{transform:translateX(26px) rotate(6deg) scale(1.04)}
+  100%{transform:translateX(0)}
+}
+@keyframes rightCombo{
+  0%{transform:translateX(0)}
+  60%{transform:translateX(-26px) rotate(-6deg) scale(1.04)}
+  100%{transform:translateX(0)}
+}
+.hitL{animation:hitBackL .35s ease both}
+.hitR{animation:hitBackR .35s ease both}
+@keyframes hitBackL{
+  0%{filter:brightness(1)}
+  40%{transform:translateX(-16px) scale(.98);filter:brightness(1.5)}
+  100%{transform:none;filter:brightness(1)}
+}
+@keyframes hitBackR{
+  0%{filter:brightness(1)}
+  40%{transform:translateX(16px) scale(.98);filter:brightness(1.5)}
+  100%{transform:none;filter:brightness(1)}
+}
+.spark{
+  position:absolute; width:10px; height:10px; border-radius:50%;
+  background:radial-gradient(circle,#ffd37a 0%,#ff6a00 60%,rgba(255,0,0,0) 70%);
+  pointer-events:none; animation:spark 400ms ease-out forwards;
+  box-shadow:0 0 20px rgba(255,140,0,.6);
+}
+@keyframes spark{0%{transform:scale(.3);opacity:1}60%{transform:scale(1.2)}100%{transform:scale(.2);opacity:0}}
+.flash{position:absolute; inset:0; background:rgba(255,255,255,.15); animation:flash .15s ease-out forwards}
+@keyframes flash{from{opacity:.3}to{opacity:0}}
+
+/* ===== BIG LOSE BANNER (giữ như cũ) ===== */
+.lose-overlay{position:fixed; inset:0; display:none; align-items:center; justify-content:center; pointer-events:none; z-index:50;}
+.lose-text{
+  font-weight:900; font-size:clamp(72px,14vw,180px); letter-spacing:.08em; line-height:.9;
+  color:transparent; -webkit-text-stroke:8px #ff4b4b;
+  text-shadow:0 10px 40px rgba(255,75,75,.45), 0 0 60px rgba(255,120,80,.25);
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,140,0,.95),#ff5c2c);
+  -webkit-background-clip:text; background-clip:text; mix-blend-mode:screen;
+  filter:drop-shadow(0 10px 30px rgba(0,0,0,.6));
+  animation:loseSlam .8s cubic-bezier(.2,1.1,.2,1) both, losePulse 1.6s ease-in-out .8s infinite;
+}
+.lose-overlay.hide{opacity:0; transition:opacity .35s ease}
+@keyframes loseSlam{0%{transform:scale(.2) rotate(-8deg)}70%{transform:scale(1.12) rotate(2deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes losePulse{0%,100%{transform:scale(1);-webkit-text-stroke:8px #ff4b4b}50%{transform:scale(1.04);-webkit-text-stroke:6px #ff8333}}

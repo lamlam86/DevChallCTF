@@ -1,0 +1,94 @@
+:root{
+  --bg:#0b0f1a; --card:#12141c; --text:#e8eef7; --muted:#9aa4b2;
+  --accent:#ff8c00; --ring:rgba(255,140,0,.45);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+  color:var(--text);
+  background:radial-gradient(1200px 600px at 10% 0%, rgba(255,140,0,.06), transparent 60%),
+             radial-gradient(1200px 600px at 100% 100%, rgba(255,140,0,.04), transparent 60%),
+             var(--bg);
+}
+.page{min-height:100svh; display:grid; place-items:center; padding:24px;}
+.auth-card{
+  width:min(460px,92vw);
+  background:var(--card);
+  padding:28px 24px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.05);
+  box-shadow:0 18px 60px rgba(0,0,0,.5);
+}
+.auth-title{margin:0 0 16px; font-size:28px; line-height:1.2}
+.form-row{display:flex; flex-direction:column; gap:6px; margin:12px 0}
+label{font-size:13px; color:var(--muted)}
+.input{
+  width:100%; height:44px; padding:0 12px; border-radius:10px;
+  border:1px solid rgba(255,255,255,.06);
+  background:rgba(255,255,255,.04); color:var(--text);
+}
+.input::placeholder{color:#c9d3e0; opacity:.6}
+.input:focus{outline:none; border-color:var(--ring); box-shadow:0 0 0 4px rgba(255,140,0,.12);}
+.btn{
+  width:100%; height:46px; border:none; border-radius:12px;
+  background:var(--accent); color:#10131a; font-weight:700; cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease; margin-top:6px;
+}
+.btn:hover{transform:translateY(-2px); box-shadow:0 12px 26px rgba(255,140,0,.22)}
+.actions{margin-top:14px; color:var(--muted)}
+.actions a{color:var(--accent); text-decoration:none}
+.notice{padding:10px; border-radius:8px; margin:10px 0}
+.notice.success{background:rgba(0,200,120,.08); color:#9ff3c6}
+.notice.error{background:rgba(255,80,80,.08); color:#ffbdbd}
+@media (max-width:420px){ .auth-card{padding:22px 18px} }
+
+/* bổ sung cho khu vực chuyển sang đăng ký */
+.auth-form{display:flex;flex-direction:column;gap:10px}
+.auth-switch{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:12px
+}
+.btn-outline{
+  background:transparent;border:2px solid #ff8c00;color:#ff8c00;
+  padding:10px 14px;border-radius:10px;font-weight:700;
+  text-decoration:none;display:inline-block
+}
+.btn-outline:hover{opacity:.9}
+
+/* --- Center page --- */
+.auth-page{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:48px 16px;
+}
+
+/* Card */
+.auth-container{
+  width:min(560px, 100%);
+  margin:0;
+  padding:28px;
+  background:#14151b;
+  border-radius:16px;
+  box-shadow:0 18px 60px rgba(0,0,0,.55);
+}
+.auth-container h2{margin:0 0 16px 0; font-size:36px}
+
+/* Form */
+.auth-form{display:flex; flex-direction:column; gap:14px}
+.field label{display:block; margin:0 0 6px 2px; opacity:.9}
+.field input{width:100%}
+
+/* Buttons / switch */
+.btn{width:100%}
+.auth-switch{
+  margin-top:10px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.btn-outline{
+  background:transparent; border:2px solid #ff8c00; color:#ff8c00;
+  padding:8px 12px; border-radius:10px; font-weight:700; text-decoration:none;
+}
+.btn-outline:hover{opacity:.9}

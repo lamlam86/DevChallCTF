@@ -1,0 +1,9 @@
+version: '3.8'
+services:
+  vulnerable:
+    build: ./vulnerable
+    ports:
+      - "8081:80"
+    volumes:
+      - ./vulnerable/src/uploads:/var/www/html/uploads
+    restart: unless-stopped

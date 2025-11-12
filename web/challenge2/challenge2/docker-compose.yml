@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  challenge2:
+    build: .
+    image: challenge2:v1
+    container_name: challenge2
+    ports:
+      - "8081:80"       # truy cập tại http://localhost:8081
+    restart: unless-stopped
+    networks:
+      - labnet
+
+networks:
+  labnet:
+    driver: bridge

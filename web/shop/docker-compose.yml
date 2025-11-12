@@ -1,0 +1,55 @@
+version: "3.9"
+
+services:
+  web:
+    build: .
+    container_name: ctf-web
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: mysql
+      DB_NAME: ctfd_chall
+      DB_USER: ctfd
+      DB_PASS: ctfdpass
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - ./:/var/www/html
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:8.0
+    container_name: ctf-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ctfd_chall
+      MYSQL_USER: ctfd
+      MYSQL_PASSWORD: ctfdpass
+      MYSQL_ROOT_PASSWORD: root
+      TZ: Asia/Ho_Chi_Minh
+    command: --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/00_init.sql:ro
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    container_name: ctf-pma
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: root
+      PMA_PASSWORD: root
+      TZ: Asia/Ho_Chi_Minh
+    depends_on:
+      - mysql
+
+volumes:
+  mysql-data:
